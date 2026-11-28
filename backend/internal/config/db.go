@@ -23,5 +23,5 @@ func ConnectDB() {
 		log.Fatal("Failed to connect to Cloud PostgreSQL: ", err)
 	}
 
-	fmt.Println("🚀 Cloud PostgreSQL (Neon) Connected Successfully!")
+	fmt.Println(" Cloud PostgreSQL (Neon) Connected Successfully!")
 }
