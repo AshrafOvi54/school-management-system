@@ -1,0 +1,24 @@
+package utils
+
+import "testing"
+
+func TestValidateImageUpload(t *testing.T) {
+	validPNG := []byte{0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 0x00, 0x00, 0x00, 0x0D}
+	ext, err := ValidateImageUpload("avatar.png", 1024, validPNG)
+	if err != nil || ext != ".png" {
+		t.Fatalf("expected valid .png, got ext=%s err=%v", ext, err)
+	}
+
+	spoofed := []byte("<html><script>alert(1)</script></html>")
+	if _, err := ValidateImageUpload("evil.png", int64(len(spoofed)), spoofed); err == nil {
+		t.Fatal("expected error for spoofed image bytes")
+	}
+
+	if _, err := ValidateImageUpload("malware.exe", 1024, validPNG); err == nil {
+		t.Fatal("expected error for disallowed extension")
+	}
+
+	if _, err := ValidateImageUpload("huge.png", MaxUploadSizeBytes+1, validPNG); err == nil {
+		t.Fatal("expected error for oversized image")
+	}
+}

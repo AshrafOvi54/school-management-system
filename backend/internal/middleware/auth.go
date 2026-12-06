@@ -1,17 +1,19 @@
 package middleware
 
 import (
+	"fmt"
 	"net/http"
 	"os"
 	"strings"
 
+	"school-management-backend/internal/config"
 	"school-management-backend/internal/utils"
 
 	"github.com/gin-gonic/gin"
 	"github.com/golang-jwt/jwt/v5"
 )
 
-// AuthMiddleware validates the JWT in the Authorization header.
+// AuthMiddleware checks the request's bearer token and stores the user claims.
 func AuthMiddleware() gin.HandlerFunc {
 	return func(c *gin.Context) {
 		authHeader := c.GetHeader("Authorization")
@@ -21,19 +23,30 @@ func AuthMiddleware() gin.HandlerFunc {
 			return
 		}
 
-		parts := strings.Split(authHeader, " ")
-		if len(parts) != 2 || parts[0] != "Bearer" {
+		parts := strings.SplitN(authHeader, " ", 2)
+		if len(parts) != 2 || parts[0] != "Bearer" || strings.TrimSpace(parts[1]) == "" {
 			c.JSON(http.StatusUnauthorized, gin.H{"error": "Invalid token format (Bearer required)"})
 			c.Abort()
 			return
 		}
 
-		tokenString := parts[1]
-		jwtSecret := []byte(os.Getenv("JWT_SECRET"))
+		tokenString := strings.TrimSpace(parts[1])
+		secret := config.AppConfig.JWTSecret
+		if secret == "" {
+			secret = os.Getenv("JWT_SECRET")
+		}
+		if secret == "" {
+			c.JSON(http.StatusInternalServerError, gin.H{"error": "Server authentication is not configured"})
+			c.Abort()
+			return
+		}
 
 		claims := &utils.JWTClaims{}
 		token, err := jwt.ParseWithClaims(tokenString, claims, func(token *jwt.Token) (interface{}, error) {
-			return jwtSecret, nil
+			if _, ok := token.Method.(*jwt.SigningMethodHMAC); !ok {
+				return nil, fmt.Errorf("unexpected signing method: %v", token.Header["alg"])
+			}
+			return []byte(secret), nil
 		})
 
 		if err != nil || !token.Valid {
@@ -42,7 +55,6 @@ func AuthMiddleware() gin.HandlerFunc {
 			return
 		}
 
-		// Store identity claims for downstream handlers.
 		c.Set("userID", claims.UserID)
 		c.Set("userRole", claims.Role)
 
@@ -50,31 +62,31 @@ func AuthMiddleware() gin.HandlerFunc {
 	}
 }
 
-// RoleGuard restricts access to the specified roles.
+// RoleGuard allows a request only when its user has one of the listed roles.
 func RoleGuard(allowedRoles ...string) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		role, exists := c.Get("userRole")
+		roleVal, exists := c.Get("userRole")
 		if !exists {
-			c.JSON(http.StatusForbidden, gin.H{"error": "Role not found"})
+			c.JSON(http.StatusForbidden, gin.H{"error": "Role not found in token"})
 			c.Abort()
 			return
 		}
 
-		userRole := role.(string)
-		isAllowed := false
+		userRole, ok := roleVal.(string)
+		if !ok {
+			c.JSON(http.StatusForbidden, gin.H{"error": "Invalid role claim"})
+			c.Abort()
+			return
+		}
+
 		for _, r := range allowedRoles {
 			if r == userRole {
-				isAllowed = true
-				break
+				c.Next()
+				return
 			}
 		}
 
-		if !isAllowed {
-			c.JSON(http.StatusForbidden, gin.H{"error": "You do not have permission to access this resource"})
-			c.Abort()
-			return
-		}
-
-		c.Next()
+		c.JSON(http.StatusForbidden, gin.H{"error": "You do not have permission to access this resource"})
+		c.Abort()
 	}
 }
