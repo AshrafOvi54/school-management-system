@@ -8,6 +8,7 @@ import AdminPortal from './pages/AdminPortal';
 import TeacherPortal from './pages/TeacherPortal';
 import StudentPortal from './pages/StudentPortal';
 
+// localStorage থেকে ইউজার পড়া (সাধারণ ফাংশন — কোনো Context API ছাড়াই)
 function getStoredUser() {
   try {
     const token = localStorage.getItem('school_token');
@@ -20,8 +21,10 @@ function getStoredUser() {
 
 export default function App() {
   const [user, setUser] = useState(getStoredUser);
+  // ডিফল্ট Light Mode (darkMode = false); localStorage থেকে আগের পছন্দ পড়া
   const [darkMode, setDarkMode] = useState(() => localStorage.getItem('school_theme') === 'dark');
 
+  // html এলিমেন্টে .dark ক্লাস যোগ বা সরানো
   useEffect(() => {
     document.documentElement.classList.toggle('dark', darkMode);
     localStorage.setItem('school_theme', darkMode ? 'dark' : 'light');
