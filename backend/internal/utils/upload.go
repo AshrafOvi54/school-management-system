@@ -9,7 +9,11 @@ import (
 	"strings"
 )
 
+<<<<<<< HEAD
 const MaxUploadSizeBytes = 3 << 20 // সর্বোচ্চ ৩ মেগাবাইট (3MB)
+=======
+const MaxUploadSizeBytes = 3 << 20 // Maximum 3MB upload size
+>>>>>>> origin/main
 
 var allowedImageExt = map[string]bool{
 	".jpg":  true,
@@ -24,7 +28,11 @@ var allowedImageMIME = map[string]bool{
 	"image/webp": true,
 }
 
+<<<<<<< HEAD
 // ValidateImageUpload ফাইলের এক্সটেনশন, সাইজ এবং আসল MIME বাইটস যাচাই করে (স্পুফড ফাইল ঠেকাতে)
+=======
+// ValidateImageUpload checks the file extension, size, and contents before accepting an image.
+>>>>>>> origin/main
 func ValidateImageUpload(filename string, size int64, headerBytes []byte) (string, error) {
 	if size <= 0 {
 		return "", errors.New("uploaded file is empty")
@@ -46,7 +54,11 @@ func ValidateImageUpload(filename string, size int64, headerBytes []byte) (strin
 	return ext, nil
 }
 
+<<<<<<< HEAD
 // GenerateSafeUploadFilename আপলোড করা ছবির জন্য র‍্যান্ডম ও নিরাপদ ফাইলনেম তৈরি করে
+=======
+// GenerateSafeUploadFilename gives an uploaded image a unique, safe filename.
+>>>>>>> origin/main
 func GenerateSafeUploadFilename(ext string) (string, error) {
 	buf := make([]byte, 12)
 	if _, err := rand.Read(buf); err != nil {

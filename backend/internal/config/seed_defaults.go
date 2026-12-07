@@ -7,14 +7,21 @@ import (
 	"school-management-backend/internal/models"
 )
 
+<<<<<<< HEAD
 // EnsureDefaultSchoolData সার্ভার চালুর সময় Class 1 থেকে Class 10 এবং ডিফল্ট SchoolProfile নিশ্চিত করে।
 // কোনো ক্লাসে স্টুডেন্ট বা টিচার না থাকলেও Pseudo/Placeholder হিসেবে ক্লাসগুলো সবসময় উপস্থিত থাকবে।
+=======
+// EnsureDefaultSchoolData creates the default classes and school profile when needed.
+>>>>>>> origin/main
 func EnsureDefaultSchoolData() {
 	if DB == nil {
 		return
 	}
 
+<<<<<<< HEAD
 	// ১. Class 1 থেকে Class 10 পর্যন্ত আইডেম্পোটেন্টভাবে তৈরি (আগে থাকলে ডুপ্লিকেট হবে না)
+=======
+>>>>>>> origin/main
 	for grade := 1; grade <= 10; grade++ {
 		className := fmt.Sprintf("Class %d", grade)
 		roomNo := fmt.Sprintf("Room %d01", grade)
@@ -33,7 +40,10 @@ func EnsureDefaultSchoolData() {
 		}
 	}
 
+<<<<<<< HEAD
 	// ২. SchoolProfile না থাকলে ডিফল্ট প্রোফাইল তৈরি (Admin পরে ড্যাশবোর্ড থেকে এডিট করতে পারবে)
+=======
+>>>>>>> origin/main
 	var count int64
 	DB.Model(&models.SchoolProfile{}).Count(&count)
 	if count == 0 {
@@ -62,5 +72,9 @@ func EnsureDefaultSchoolData() {
 		}
 	}
 
+<<<<<<< HEAD
 	log.Println("✅ Default Class 1–10 & SchoolProfile verified!")
+=======
+	log.Println("Default classes and school profile are ready.")
+>>>>>>> origin/main
 }

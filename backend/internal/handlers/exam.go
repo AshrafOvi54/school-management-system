@@ -33,7 +33,11 @@ type MarkEntryInput struct {
 	MarksObtained float64 `json:"marks_obtained" binding:"required,min=0,max=100"`
 }
 
+<<<<<<< HEAD
 // CreateSubject: নতুন বিষয় তৈরি (ঐচ্ছিক শিক্ষক অ্যাসাইনমেন্ট সহ)
+=======
+// CreateSubject adds a subject and optionally assigns a teacher.
+>>>>>>> origin/main
 func CreateSubject(c *gin.Context) {
 	var input CreateSubjectInput
 	if err := c.ShouldBindJSON(&input); err != nil {
@@ -73,7 +77,11 @@ func CreateSubject(c *gin.Context) {
 	c.JSON(http.StatusCreated, gin.H{"message": "Subject created successfully!", "subject": subject})
 }
 
+<<<<<<< HEAD
 // UpdateSubject: অ্যাডমিন বিষয়ের তথ্য বা শিক্ষক আপডেট করবে
+=======
+// UpdateSubject changes a subject's details or assigned teacher.
+>>>>>>> origin/main
 func UpdateSubject(c *gin.Context) {
 	id := c.Param("id")
 	var subject models.Subject
@@ -118,7 +126,11 @@ func UpdateSubject(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"message": "Subject updated successfully!", "subject": subject})
 }
 
+<<<<<<< HEAD
 // DeleteSubject: অ্যাডমিন বিষয় ডিলিট করবে
+=======
+// DeleteSubject removes a subject from the school.
+>>>>>>> origin/main
 func DeleteSubject(c *gin.Context) {
 	id := c.Param("id")
 	var subject models.Subject
@@ -135,7 +147,11 @@ func DeleteSubject(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"message": "Subject deleted successfully!"})
 }
 
+<<<<<<< HEAD
 // CreateExam: নতুন পরীক্ষা তৈরি
+=======
+// CreateExam adds an exam session.
+>>>>>>> origin/main
 func CreateExam(c *gin.Context) {
 	var input CreateExamInput
 	if err := c.ShouldBindJSON(&input); err != nil {
@@ -156,7 +172,11 @@ func CreateExam(c *gin.Context) {
 	c.JSON(http.StatusCreated, gin.H{"message": "Exam created successfully!", "exam": exam})
 }
 
+<<<<<<< HEAD
 // UpdateExam: পরীক্ষার নাম/টার্ম আপডেট
+=======
+// UpdateExam changes an exam's name or term.
+>>>>>>> origin/main
 func UpdateExam(c *gin.Context) {
 	id := c.Param("id")
 	var exam models.Exam
@@ -182,7 +202,11 @@ func UpdateExam(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"message": "Exam updated successfully!", "exam": exam})
 }
 
+<<<<<<< HEAD
 // DeleteExam: পরীক্ষা ডিলিট
+=======
+// DeleteExam removes an exam session from the school.
+>>>>>>> origin/main
 func DeleteExam(c *gin.Context) {
 	id := c.Param("id")
 	var exam models.Exam
@@ -199,7 +223,11 @@ func DeleteExam(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"message": "Exam deleted successfully!"})
 }
 
+<<<<<<< HEAD
 // SubmitMarks: শিক্ষক বা অ্যাডমিন নম্বর ইনপুট দেবে (অটো গ্রেড ক্যালকুলেশন সহ)
+=======
+// SubmitMarks records student scores and calculates their grades.
+>>>>>>> origin/main
 func SubmitMarks(c *gin.Context) {
 	var input MarkEntryInput
 	if err := c.ShouldBindJSON(&input); err != nil {
@@ -251,7 +279,11 @@ func calculateExamGPA(marks []models.Mark) (float64, bool) {
 	return gpa, hasFailed
 }
 
+<<<<<<< HEAD
 // GetStudentReportCard: সম্পূর্ণ রেজাল্ট শিট, জিপিএ ও ডিজিটাল ভেরিফিকেশন হ্যাশ রিটার্ন করে (IDOR-সেফ)
+=======
+// GetStudentReportCard returns a student's marks, GPA, and verification hash.
+>>>>>>> origin/main
 func GetStudentReportCard(c *gin.Context) {
 	studentIDParam := c.Param("student_id")
 	examIDParam := c.Param("exam_id")
@@ -334,7 +366,11 @@ func GetStudentReportCard(c *gin.Context) {
 	})
 }
 
+<<<<<<< HEAD
 // VerifyResultPublicly: পাবলিক হ্যাশ যাচাই ও টেম্পারিং ক্রস-চেক
+=======
+// VerifyResultPublicly checks a result hash against the saved record.
+>>>>>>> origin/main
 func VerifyResultPublicly(c *gin.Context) {
 	hash := strings.TrimSpace(c.Param("hash"))
 
@@ -406,7 +442,11 @@ func VerifyResultPublicly(c *gin.Context) {
 	})
 }
 
+<<<<<<< HEAD
 // GetSubjects: সব বিষয়ের তালিকা দেখাবে
+=======
+// GetSubjects lists the school's subjects.
+>>>>>>> origin/main
 func GetSubjects(c *gin.Context) {
 	var subjects []models.Subject
 	classID := c.Query("class_id")
@@ -421,7 +461,11 @@ func GetSubjects(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"subjects": subjects})
 }
 
+<<<<<<< HEAD
 // GetExams: সব পরীক্ষার তালিকা দেখাবে
+=======
+// GetExams lists the school's exam sessions.
+>>>>>>> origin/main
 func GetExams(c *gin.Context) {
 	var exams []models.Exam
 	if err := config.DB.Order("id desc").Find(&exams).Error; err != nil {

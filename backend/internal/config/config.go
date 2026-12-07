@@ -7,7 +7,11 @@ import (
 	"strings"
 )
 
+<<<<<<< HEAD
 // Config অ্যাপ্লিকেশনের সব এনভায়রনমেন্ট কনফিগারেশন একসাথে ধরে রাখে
+=======
+// Config contains the settings the app reads from its environment.
+>>>>>>> origin/main
 type Config struct {
 	Port            string
 	DatabaseURL     string
@@ -17,11 +21,18 @@ type Config struct {
 	AllowedOrigins  []string
 }
 
+<<<<<<< HEAD
 // AppConfig গ্লোবাল কনফিগারেশন ভেরিয়েবল (সার্ভার স্টার্টআপেই লোড ও ভ্যালিডেট হবে)
 var AppConfig Config
 
 // LoadConfig সার্ভার চালু হওয়ার সময় .env / সিস্টেম env থেকে সব ভেরিয়েবল লোড করে ও যাচাই করে।
 // কোনো প্রয়োজনীয় সিক্রেট না থাকলে রিকোয়েস্টের সময় ক্র্যাশ না করে শুরুতেই পরিষ্কার এরর দেবে।
+=======
+// AppConfig holds the validated settings used throughout the app.
+var AppConfig Config
+
+// LoadConfig reads the environment and reports an error if required settings are missing.
+>>>>>>> origin/main
 func LoadConfig() error {
 	port := strings.TrimSpace(os.Getenv("PORT"))
 	if port == "" {
@@ -48,7 +59,11 @@ func LoadConfig() error {
 		appURL = "http://localhost:" + port
 	}
 
+<<<<<<< HEAD
 	// ডিফল্ট লোকাল ফ্রন্টএন্ড অরিজিন + কাস্টম FRONTEND_URL (কমা দিয়ে একাধিক দেওয়া যাবে)
+=======
+	// Keep local development origins and add any configured frontend URLs.
+>>>>>>> origin/main
 	origins := []string{
 		"http://localhost:5173",
 		"http://127.0.0.1:5173",
@@ -72,6 +87,10 @@ func LoadConfig() error {
 		AllowedOrigins:  origins,
 	}
 
+<<<<<<< HEAD
 	log.Println(" Configuration loaded & validated successfully!")
+=======
+	log.Println("Configuration loaded successfully.")
+>>>>>>> origin/main
 	return nil
 }

@@ -12,12 +12,17 @@ import (
 	"gorm.io/gorm/clause"
 )
 
+<<<<<<< HEAD
 // AttendanceEntry প্রতিটি স্টুডেন্টের হাজিরা এন্ট্রি
+=======
+// AttendanceEntry records one student's attendance status.
+>>>>>>> origin/main
 type AttendanceEntry struct {
 	StudentID uint                    `json:"student_id" binding:"required"`
 	Status    models.AttendanceStatus `json:"status" binding:"required"`
 }
 
+<<<<<<< HEAD
 // MarkAttendanceInput ক্লাসের হাজিরা সাবমিট করার ইনপুট
 type MarkAttendanceInput struct {
 	ClassID uint              `json:"class_id" binding:"required"`
@@ -26,6 +31,16 @@ type MarkAttendanceInput struct {
 }
 
 // MarkAttendance: শিক্ষক বা অ্যাডমিন ক্লাসের হাজিরা সেভ করবে (সম্পূর্ণ ভ্যালিডেশন সহ)
+=======
+// MarkAttendanceInput contains a class, date, and each student's attendance status.
+type MarkAttendanceInput struct {
+	ClassID uint              `json:"class_id" binding:"required"`
+	Date    string            `json:"date" binding:"required"` // Format: YYYY-MM-DD
+	Records []AttendanceEntry `json:"records" binding:"required,min=1"`
+}
+
+// MarkAttendance records attendance for a class.
+>>>>>>> origin/main
 func MarkAttendance(c *gin.Context) {
 	var input MarkAttendanceInput
 	if err := c.ShouldBindJSON(&input); err != nil {
@@ -33,20 +48,29 @@ func MarkAttendance(c *gin.Context) {
 		return
 	}
 
+<<<<<<< HEAD
 	// ১. তারিখের ফরম্যাট YYYY-MM-DD সঠিক কি না যাচাই
+=======
+>>>>>>> origin/main
 	if _, err := time.Parse("2006-01-02", input.Date); err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid date format; expected YYYY-MM-DD"})
 		return
 	}
 
+<<<<<<< HEAD
 	// ২. ক্লাসটি ডাটাবেজে আছে কি না যাচাই
+=======
+>>>>>>> origin/main
 	var class models.Class
 	if err := config.DB.First(&class, input.ClassID).Error; err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": "Class not found"})
 		return
 	}
 
+<<<<<<< HEAD
 	// ৩. সব স্ট্যাটাস ভ্যালিড কি না এবং স্টুডেন্টরা সত্যিই এই ক্লাসের কি না তা যাচাই
+=======
+>>>>>>> origin/main
 	studentIDs := make([]uint, 0, len(input.Records))
 	for _, record := range input.Records {
 		if !models.IsValidStatus(record.Status) {
@@ -83,7 +107,10 @@ func MarkAttendance(c *gin.Context) {
 		}
 	}
 
+<<<<<<< HEAD
 	// ৪. GORM Upsert: আগে থাকলে আপডেট হবে, না থাকলে নতুন তৈরি হবে
+=======
+>>>>>>> origin/main
 	err := config.DB.Clauses(clause.OnConflict{
 		Columns:   []clause.Column{{Name: "student_id"}, {Name: "date"}},
 		DoUpdates: clause.AssignmentColumns([]string{"status", "updated_at"}),
@@ -94,7 +121,10 @@ func MarkAttendance(c *gin.Context) {
 		return
 	}
 
+<<<<<<< HEAD
 	// ৫. GOROUTINE কল: অনুপস্থিত স্টুডেন্ট থাকলে ব্যাকগ্রাউন্ডে গার্ডিয়ান অ্যালার্ট পাঠানো
+=======
+>>>>>>> origin/main
 	if len(absentStudentIDs) > 0 {
 		var students []models.Student
 		if err := config.DB.Preload("User").Where("id IN ?", absentStudentIDs).Find(&students).Error; err == nil {
@@ -118,7 +148,11 @@ func MarkAttendance(c *gin.Context) {
 	})
 }
 
+<<<<<<< HEAD
 // GetClassAttendance: নির্দিষ্ট ক্লাসের কোনো নির্দিষ্ট দিনের হাজিরা শিট দেখা
+=======
+// GetClassAttendance returns attendance for a class on a given date.
+>>>>>>> origin/main
 func GetClassAttendance(c *gin.Context) {
 	classID := c.Param("class_id")
 	date := c.DefaultQuery("date", time.Now().Format("2006-01-02"))
@@ -147,7 +181,11 @@ func GetClassAttendance(c *gin.Context) {
 	})
 }
 
+<<<<<<< HEAD
 // GetMyAttendanceReport: লগইন করা স্টুডেন্ট নিজের হাজিরার পার্সেন্টেজ ও হিস্ট্রি দেখবে
+=======
+// GetMyAttendanceReport returns the signed-in student's attendance history and rate.
+>>>>>>> origin/main
 func GetMyAttendanceReport(c *gin.Context) {
 	userID, _ := c.Get("userID")
 
@@ -184,6 +222,7 @@ func GetMyAttendanceReport(c *gin.Context) {
 		"recent_logs":  records,
 	})
 }
+<<<<<<< HEAD
 
 // TeacherAttendanceEntry অ্যাডমিনের মাধ্যমে শিক্ষকের হাজিরা এন্ট্রি
 type TeacherAttendanceEntry struct {
@@ -311,3 +350,5 @@ func GetMyTeacherAttendanceReport(c *gin.Context) {
 		"recent_logs":  records,
 	})
 }
+=======
+>>>>>>> origin/main

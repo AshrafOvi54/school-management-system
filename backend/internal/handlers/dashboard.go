@@ -17,7 +17,11 @@ type CreateNoticeInput struct {
 	TargetRole string `json:"target_role"` // "all", "student", "teacher"
 }
 
+<<<<<<< HEAD
 // CreateNotice: অ্যাডমিন নতুন নোটিশ পাবলিশ করবে
+=======
+// CreateNotice publishes a notice for selected user roles.
+>>>>>>> origin/main
 func CreateNotice(c *gin.Context) {
 	var input CreateNoticeInput
 	if err := c.ShouldBindJSON(&input); err != nil {
@@ -48,7 +52,11 @@ func CreateNotice(c *gin.Context) {
 	c.JSON(http.StatusCreated, gin.H{"message": "Notice published successfully!", "notice": notice})
 }
 
+<<<<<<< HEAD
 // UpdateNotice: অ্যাডমিন বিদ্যমান নোটিশ এডিট করবে
+=======
+// UpdateNotice changes an existing notice.
+>>>>>>> origin/main
 func UpdateNotice(c *gin.Context) {
 	id := c.Param("id")
 	var notice models.Notice
@@ -84,7 +92,11 @@ func UpdateNotice(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"message": "Notice updated successfully!", "notice": notice})
 }
 
+<<<<<<< HEAD
 // DeleteNotice: অ্যাডমিন নোটিশ ডিলিট করবে
+=======
+// DeleteNotice removes a notice.
+>>>>>>> origin/main
 func DeleteNotice(c *gin.Context) {
 	id := c.Param("id")
 	var notice models.Notice
@@ -101,14 +113,21 @@ func DeleteNotice(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"message": "Notice deleted successfully!"})
 }
 
+<<<<<<< HEAD
 // GetNotices: ইউজাররা তাদের রোলের জন্য প্রযোজ্য নোটিশ দেখতে পারবে
+=======
+// GetNotices returns notices visible to the signed-in user's role.
+>>>>>>> origin/main
 func GetNotices(c *gin.Context) {
 	userRole, _ := c.Get("userRole")
 
 	var notices []models.Notice
 	query := config.DB.Order("created_at desc")
 	if roleStr, ok := userRole.(string); ok && roleStr == string(models.RoleAdmin) {
+<<<<<<< HEAD
 		// অ্যাডমিন সব নোটিশ দেখতে পারবে
+=======
+>>>>>>> origin/main
 	} else {
 		query = query.Where("target_role = 'all' OR target_role = ?", userRole)
 	}
@@ -121,7 +140,11 @@ func GetNotices(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"notices": notices})
 }
 
+<<<<<<< HEAD
 // GetDashboardStats: অ্যাডমিনের জন্য লাইভ অ্যানালিটিক্স, অ্যাডমিশন পেন্ডিং ও সাপোর্ট টিকিট কাউন্ট
+=======
+// GetDashboardStats returns school totals and pending requests for the admin dashboard.
+>>>>>>> origin/main
 func GetDashboardStats(c *gin.Context) {
 	var totalStudents int64
 	var totalTeachers int64

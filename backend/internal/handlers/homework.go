@@ -17,14 +17,22 @@ type HomeworkInput struct {
 	Description string `json:"description" binding:"required"`
 	ClassID     uint   `json:"class_id" binding:"required"`
 	SubjectID   uint   `json:"subject_id" binding:"required"`
+<<<<<<< HEAD
 	DueDate     string `json:"due_date" binding:"required"` // YYYY-MM-DD
+=======
+	DueDate     string `json:"due_date" binding:"required"` // Use YYYY-MM-DD.
+>>>>>>> origin/main
 }
 
 type SubmitHomeworkInput struct {
 	Note string `json:"note"`
 }
 
+<<<<<<< HEAD
 // CreateHomework: শিক্ষক বা অ্যাডমিন কোনো ক্লাসের জন্য নতুন হোমওয়ার্ক পোস্ট করবে
+=======
+// CreateHomework assigns an activity to a class.
+>>>>>>> origin/main
 func CreateHomework(c *gin.Context) {
 	var input HomeworkInput
 	if err := c.ShouldBindJSON(&input); err != nil {
@@ -74,7 +82,11 @@ func CreateHomework(c *gin.Context) {
 	c.JSON(http.StatusCreated, gin.H{"message": "Homework assigned successfully!", "homework": hw})
 }
 
+<<<<<<< HEAD
 // GetHomework: রোল অনুযায়ী হোমওয়ার্ক তালিকা দেয় (স্টুডেন্ট শুধু নিজের ক্লাসের HW ও সাবমিশন স্ট্যাটাস দেখবে)
+=======
+// GetHomework lists assignments visible to the signed-in user.
+>>>>>>> origin/main
 func GetHomework(c *gin.Context) {
 	userRole, _ := c.Get("userRole")
 	userID, _ := c.Get("userID")
@@ -105,7 +117,10 @@ func GetHomework(c *gin.Context) {
 		return
 	}
 
+<<<<<<< HEAD
 	// স্টুডেন্টের নিজস্ব সাবমিশন ম্যাপ তৈরি
+=======
+>>>>>>> origin/main
 	subMap := make(map[uint]models.HomeworkSubmission)
 	if isStudent {
 		var subs []models.HomeworkSubmission
@@ -115,7 +130,10 @@ func GetHomework(c *gin.Context) {
 		}
 	}
 
+<<<<<<< HEAD
 	// স্টাফদের জন্য সাবমিশন কাউন্ট ম্যাপ তৈরি
+=======
+>>>>>>> origin/main
 	type subCountRow struct {
 		HomeworkID uint
 		Total      int64
@@ -163,9 +181,15 @@ func GetHomework(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"homework": result})
 }
 
+<<<<<<< HEAD
 // UpdateHomework: হোমওয়ার্ক এডিট (শুধু সংশ্লিষ্ট শিক্ষক বা অ্যাডমিন)
 func UpdateHomework(c *gin.Context) {
 	id := c.Param("id")//his-id
+=======
+// UpdateHomework changes an assignment owned by the teacher or an admin.
+func UpdateHomework(c *gin.Context) {
+	id := c.Param("id")
+>>>>>>> origin/main
 	var hw models.Homework
 	if err := config.DB.First(&hw, id).Error; err != nil {
 		c.JSON(http.StatusNotFound, gin.H{"error": "Homework not found"})
@@ -207,7 +231,11 @@ func UpdateHomework(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"message": "Homework updated successfully!", "homework": hw})
 }
 
+<<<<<<< HEAD
 // DeleteHomework: হোমওয়ার্ক ডিলিট (শুধু সংশ্লিষ্ট শিক্ষক বা অ্যাডমিন)
+=======
+// DeleteHomework removes an assignment owned by the teacher or an admin.
+>>>>>>> origin/main
 func DeleteHomework(c *gin.Context) {
 	id := c.Param("id")
 	var hw models.Homework
@@ -233,7 +261,11 @@ func DeleteHomework(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"message": "Homework deleted successfully!"})
 }
 
+<<<<<<< HEAD
 // SubmitHomework: স্টুডেন্ট নিজের ক্লাসের হোমওয়ার্ক সম্পন্ন হিসেবে মার্ক বা নোট জমা দেবে
+=======
+// SubmitHomework records a student's completion and optional note.
+>>>>>>> origin/main
 func SubmitHomework(c *gin.Context) {
 	hwID := c.Param("id")
 	userID, _ := c.Get("userID")
@@ -258,7 +290,10 @@ func SubmitHomework(c *gin.Context) {
 	var input SubmitHomeworkInput
 	_ = c.ShouldBindJSON(&input)
 	
+<<<<<<< HEAD
 	//construct the submission object
+=======
+>>>>>>> origin/main
 	sub := models.HomeworkSubmission{
 		HomeworkID:  hw.ID,
 		StudentID:   student.ID,
@@ -280,7 +315,11 @@ func SubmitHomework(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"message": "Homework marked as completed!", "submission": sub})
 }
 
+<<<<<<< HEAD
 // GetHomeworkSubmissions: শিক্ষক বা অ্যাডমিন দেখতে পারবে কারা হোমওয়ার্ক সম্পন্ন করেছে
+=======
+// GetHomeworkSubmissions lists the students who completed an assignment.
+>>>>>>> origin/main
 func GetHomeworkSubmissions(c *gin.Context) {
 	hwID := c.Param("id")
 	var subs []models.HomeworkSubmission

@@ -13,7 +13,11 @@ import (
 	"github.com/golang-jwt/jwt/v5"
 )
 
+<<<<<<< HEAD
 // AuthMiddleware রিকোয়েস্ট হেডারে বৈধ HMAC-SHA256 JWT টোকেন আছে কি না যাচাই করে
+=======
+// AuthMiddleware checks the request's bearer token and stores the user claims.
+>>>>>>> origin/main
 func AuthMiddleware() gin.HandlerFunc {
 	return func(c *gin.Context) {
 		authHeader := c.GetHeader("Authorization")
@@ -23,7 +27,10 @@ func AuthMiddleware() gin.HandlerFunc {
 			return
 		}
 
+<<<<<<< HEAD
 		// "Bearer <token>" ফরম্যাট থেকে শুধু টোকেন আলাদা করা
+=======
+>>>>>>> origin/main
 		parts := strings.SplitN(authHeader, " ", 2)
 		if len(parts) != 2 || parts[0] != "Bearer" || strings.TrimSpace(parts[1]) == "" {
 			c.JSON(http.StatusUnauthorized, gin.H{"error": "Invalid token format (Bearer required)"})
@@ -44,7 +51,10 @@ func AuthMiddleware() gin.HandlerFunc {
 
 		claims := &utils.JWTClaims{}
 		token, err := jwt.ParseWithClaims(tokenString, claims, func(token *jwt.Token) (interface{}, error) {
+<<<<<<< HEAD
 			// নিরাপত্তা: টোকেনের সাইনিং অ্যালগরিদম অবশ্যই HMAC (HS256 ইত্যাদি) হতে হবে, অন্যথায় অ্যালগরিদম-সুইচিং আক্রমণ ঠেকাতে রিজেক্ট করা হবে
+=======
+>>>>>>> origin/main
 			if _, ok := token.Method.(*jwt.SigningMethodHMAC); !ok {
 				return nil, fmt.Errorf("unexpected signing method: %v", token.Header["alg"])
 			}
@@ -57,7 +67,10 @@ func AuthMiddleware() gin.HandlerFunc {
 			return
 		}
 
+<<<<<<< HEAD
 		// পরবর্তী হ্যান্ডলারগুলোতে ব্যবহারের জন্য ইউজার আইডি ও রোল Gin Context-এ সেভ করা
+=======
+>>>>>>> origin/main
 		c.Set("userID", claims.UserID)
 		c.Set("userRole", claims.Role)
 
@@ -65,7 +78,11 @@ func AuthMiddleware() gin.HandlerFunc {
 	}
 }
 
+<<<<<<< HEAD
 // RoleGuard নির্দিষ্ট রোলের ইউজার ছাড়া বাকিদের অ্যাক্সেস আটকে দেয় (RBAC)
+=======
+// RoleGuard allows a request only when its user has one of the listed roles.
+>>>>>>> origin/main
 func RoleGuard(allowedRoles ...string) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		roleVal, exists := c.Get("userRole")

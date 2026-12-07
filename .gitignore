@@ -10,6 +10,7 @@ frontend/dist/
 # Compiled binaries
 *.exe
 backend/bin/
+backend/uploads/
 
 # IDE & OS
 .vscode/

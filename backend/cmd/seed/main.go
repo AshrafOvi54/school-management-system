@@ -20,17 +20,27 @@ func main() {
 	}
 	config.ConnectDB()
 
+<<<<<<< HEAD
 	fmt.Println("🌱 Seeding realistic academic demo data...")
 
 	// ০. Class 1-10 ও Default SchoolProfile নিশ্চিত করা
 	config.EnsureDefaultSchoolData()
 
 	// ১. পাসওয়ার্ড হ্যাশ তৈরি
+=======
+	fmt.Println("Seeding demo data...")
+
+	config.EnsureDefaultSchoolData()
+
+>>>>>>> origin/main
 	adminHash, _ := utils.HashPassword("secretpassword")
 	teacherHash, _ := utils.HashPassword("teacherpass123")
 	studentHash, _ := utils.HashPassword("studentpass123")
 
+<<<<<<< HEAD
 	// ২. অ্যাডমিন তৈরি (যদি না থাকে)
+=======
+>>>>>>> origin/main
 	admin := models.User{
 		Name:     "Headmaster Rahim Uddin",
 		Email:    "admin@school.com",
@@ -39,7 +49,10 @@ func main() {
 	}
 	config.DB.Clauses(clause.OnConflict{DoNothing: true}).Create(&admin)
 
+<<<<<<< HEAD
 	// ৩. শিক্ষক তৈরি + তাদের প্রোফাইল ডিটেইলস সেভ করা
+=======
+>>>>>>> origin/main
 	teachersSeed := []struct {
 		name, email, designation, qual, subject, phone, bio string
 		exp                                                 int
@@ -84,7 +97,10 @@ func main() {
 		}
 	}
 
+<<<<<<< HEAD
 	// ৪. ডিফল্ট ক্লাসগুলো খুঁজে নেওয়া (Class 10 - A, Class 9 - A ইত্যাদি)
+=======
+>>>>>>> origin/main
 	var class10A, class9A models.Class
 	config.DB.Where("name = ? AND section = ?", "Class 10", "A").First(&class10A)
 	config.DB.Where("name = ? AND section = ?", "Class 9", "A").First(&class9A)
@@ -94,7 +110,10 @@ func main() {
 		config.DB.Create(&class10B)
 	}
 
+<<<<<<< HEAD
 	// ৫. বিষয় (Subjects) তৈরি
+=======
+>>>>>>> origin/main
 	subjects := []models.Subject{
 		{ClassID: class10A.ID, TeacherID: &firstTeacherID, Name: "General Mathematics", Code: "MATH101"},
 		{ClassID: class10A.ID, Name: "English for Today", Code: "ENG101"},
@@ -109,14 +128,20 @@ func main() {
 		}
 	}
 
+<<<<<<< HEAD
 	// ৬. পরীক্ষা (Exam) তৈরি
+=======
+>>>>>>> origin/main
 	var exam models.Exam
 	if err := config.DB.Where("name = ?", "Annual Final Examination 2026").First(&exam).Error; err != nil {
 		exam = models.Exam{Name: "Annual Final Examination 2026", Term: "Final"}
 		config.DB.Create(&exam)
 	}
 
+<<<<<<< HEAD
 	// ৭. বাস্তবসম্মত ৫ জন স্টুডেন্ট তৈরি
+=======
+>>>>>>> origin/main
 	studentsData := []struct {
 		name, email, roll, phone, blood string
 		classID                         uint
@@ -152,7 +177,10 @@ func main() {
 		}
 	}
 
+<<<<<<< HEAD
 	// ৮. করিমের জন্য বাস্তবসম্মত নম্বর ও গ্রেড দেওয়া
+=======
+>>>>>>> origin/main
 	var class10Subjects []models.Subject
 	config.DB.Where("class_id = ?", class10A.ID).Order("id asc").Find(&class10Subjects)
 	sampleMarks := []float64{88.0, 74.5, 68.0, 82.0, 92.5}
@@ -176,7 +204,10 @@ func main() {
 			}).Create(&mark)
 		}
 
+<<<<<<< HEAD
 		// ৯. জিপিএ ও ডিজিটাল সিল সেভ করা
+=======
+>>>>>>> origin/main
 		finalGPA := totalPoints / 5.0
 		hash, err := utils.GenerateVerificationHash(karimStudent.ID, exam.ID, finalGPA)
 		if err != nil {
@@ -196,11 +227,18 @@ func main() {
 			config.DB.Model(&verifyRec).Updates(models.ResultVerification{GPA: gpaStr, Hash: hash})
 		}
 
+<<<<<<< HEAD
 		fmt.Printf("🎯 Karim's Official GPA: %s\n", gpaStr)
 		fmt.Printf("🔐 Karim's Verification Hash: %s\n", hash)
 	}
 
 	// ১০. হাজিরা ইনপুট
+=======
+		fmt.Printf("Karim's official GPA: %s\n", gpaStr)
+		fmt.Printf("Karim's verification hash: %s\n", hash)
+	}
+
+>>>>>>> origin/main
 	today := time.Now().Format("2006-01-02")
 	yesterday := time.Now().AddDate(0, 0, -1).Format("2006-01-02")
 	dayBefore := time.Now().AddDate(0, 0, -2).Format("2006-01-02")
@@ -216,7 +254,10 @@ func main() {
 		}
 	}
 
+<<<<<<< HEAD
 	// ১১. নোটিশ ও স্যাম্পল হোমওয়ার্ক
+=======
+>>>>>>> origin/main
 	notices := []models.Notice{
 		{Title: "Annual Sports Competition 2026", Content: "The annual sports competition will be held next Sunday at the main school stadium.", TargetRole: "all"},
 		{Title: "Admit Card Distribution", Content: "All students are requested to collect their annual exam admit cards from their class teachers.", TargetRole: "student"},
@@ -242,6 +283,7 @@ func main() {
 				DueDate:     time.Now().AddDate(0, 0, 3).Format("2006-01-02"),
 			})
 		}
+<<<<<<< HEAD
 
 		// ১২. স্যাম্পল ক্লাস রুটিন
 		var routineCount int64
@@ -259,4 +301,9 @@ func main() {
 	}
 
 	fmt.Println("✅ All demo data seeded successfully!")
+=======
+	}
+
+	fmt.Println("Demo data seeded successfully.")
+>>>>>>> origin/main
 }

@@ -1,1 +1,15 @@
 @import "tailwindcss";
+
+/* Enable class-based light/dark mode toggling */
+@custom-variant dark (&:where(.dark, .dark *));
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #b00e0e !important;
+  }
+}
