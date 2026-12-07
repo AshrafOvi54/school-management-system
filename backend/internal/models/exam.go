@@ -2,22 +2,25 @@ package models
 
 import (
 	"time"
+
 	"gorm.io/gorm"
 )
 
-// Subject represents a subject offered to a class.
+// Subject মডেল (নির্দিষ্ট ক্লাসের অধীনে বিষয় ও ঐচ্ছিক শিক্ষক অ্যাসাইনমেন্ট)
 type Subject struct {
 	ID        uint           `gorm:"primaryKey" json:"id"`
 	ClassID   uint           `gorm:"not null" json:"class_id"`
 	Class     Class          `gorm:"foreignKey:ClassID" json:"class,omitempty"`
-	Name      string         `gorm:"size:100;not null" json:"name"`
-	Code      string         `gorm:"size:20;not null" json:"code"`
+	TeacherID *uint          `gorm:"index" json:"teacher_id"`
+	Teacher   *User          `gorm:"foreignKey:TeacherID" json:"teacher,omitempty"`
+	Name      string         `gorm:"size:100;not null" json:"name"` // যেমন: "Mathematics"
+	Code      string         `gorm:"size:20;not null" json:"code"`  // যেমন: "MATH101"
 	CreatedAt time.Time      `json:"created_at"`
 	UpdatedAt time.Time      `json:"updated_at"`
 	DeletedAt gorm.DeletedAt `gorm:"index" json:"-"`
 }
 
-// Exam represents an assessment.
+// Exam মডেল (যেমন: Annual Final Examination 2026)
 type Exam struct {
 	ID        uint           `gorm:"primaryKey" json:"id"`
 	Name      string         `gorm:"size:100;not null" json:"name"`
@@ -27,7 +30,7 @@ type Exam struct {
 	DeletedAt gorm.DeletedAt `gorm:"index" json:"-"`
 }
 
-// Mark stores a student's score and grade for one subject in an exam.
+// Mark মডেল (প্রতিটি পরীক্ষার বিষয়ের নম্বর ও গ্রেড)
 type Mark struct {
 	ID            uint           `gorm:"primaryKey" json:"id"`
 	ExamID        uint           `gorm:"not null;uniqueIndex:idx_exam_student_sub" json:"exam_id"`

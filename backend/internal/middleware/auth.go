@@ -1,17 +1,19 @@
 package middleware
 
 import (
+	"fmt"
 	"net/http"
 	"os"
 	"strings"
 
+	"school-management-backend/internal/config"
 	"school-management-backend/internal/utils"
 
 	"github.com/gin-gonic/gin"
 	"github.com/golang-jwt/jwt/v5"
 )
 
-// AuthMiddleware validates the JWT in the Authorization header.
+// AuthMiddleware রিকোয়েস্ট হেডারে বৈধ HMAC-SHA256 JWT টোকেন আছে কি না যাচাই করে
 func AuthMiddleware() gin.HandlerFunc {
 	return func(c *gin.Context) {
 		authHeader := c.GetHeader("Authorization")
@@ -21,19 +23,32 @@ func AuthMiddleware() gin.HandlerFunc {
 			return
 		}
 
-		parts := strings.Split(authHeader, " ")
-		if len(parts) != 2 || parts[0] != "Bearer" {
+		// "Bearer <token>" ফরম্যাট থেকে শুধু টোকেন আলাদা করা
+		parts := strings.SplitN(authHeader, " ", 2)
+		if len(parts) != 2 || parts[0] != "Bearer" || strings.TrimSpace(parts[1]) == "" {
 			c.JSON(http.StatusUnauthorized, gin.H{"error": "Invalid token format (Bearer required)"})
 			c.Abort()
 			return
 		}
 
-		tokenString := parts[1]
-		jwtSecret := []byte(os.Getenv("JWT_SECRET"))
+		tokenString := strings.TrimSpace(parts[1])
+		secret := config.AppConfig.JWTSecret
+		if secret == "" {
+			secret = os.Getenv("JWT_SECRET")
+		}
+		if secret == "" {
+			c.JSON(http.StatusInternalServerError, gin.H{"error": "Server authentication is not configured"})
+			c.Abort()
+			return
+		}
 
 		claims := &utils.JWTClaims{}
 		token, err := jwt.ParseWithClaims(tokenString, claims, func(token *jwt.Token) (interface{}, error) {
-			return jwtSecret, nil
+			// নিরাপত্তা: টোকেনের সাইনিং অ্যালগরিদম অবশ্যই HMAC (HS256 ইত্যাদি) হতে হবে, অন্যথায় অ্যালগরিদম-সুইচিং আক্রমণ ঠেকাতে রিজেক্ট করা হবে
+			if _, ok := token.Method.(*jwt.SigningMethodHMAC); !ok {
+				return nil, fmt.Errorf("unexpected signing method: %v", token.Header["alg"])
+			}
+			return []byte(secret), nil
 		})
 
 		if err != nil || !token.Valid {
@@ -42,7 +57,7 @@ func AuthMiddleware() gin.HandlerFunc {
 			return
 		}
 
-		// Store identity claims for downstream handlers.
+		// পরবর্তী হ্যান্ডলারগুলোতে ব্যবহারের জন্য ইউজার আইডি ও রোল Gin Context-এ সেভ করা
 		c.Set("userID", claims.UserID)
 		c.Set("userRole", claims.Role)
 
@@ -50,31 +65,31 @@ func AuthMiddleware() gin.HandlerFunc {
 	}
 }
 
-// RoleGuard restricts access to the specified roles.
+// RoleGuard নির্দিষ্ট রোলের ইউজার ছাড়া বাকিদের অ্যাক্সেস আটকে দেয় (RBAC)
 func RoleGuard(allowedRoles ...string) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		role, exists := c.Get("userRole")
+		roleVal, exists := c.Get("userRole")
 		if !exists {
-			c.JSON(http.StatusForbidden, gin.H{"error": "Role not found"})
+			c.JSON(http.StatusForbidden, gin.H{"error": "Role not found in token"})
 			c.Abort()
 			return
 		}
 
-		userRole := role.(string)
-		isAllowed := false
+		userRole, ok := roleVal.(string)
+		if !ok {
+			c.JSON(http.StatusForbidden, gin.H{"error": "Invalid role claim"})
+			c.Abort()
+			return
+		}
+
 		for _, r := range allowedRoles {
 			if r == userRole {
-				isAllowed = true
-				break
+				c.Next()
+				return
 			}
 		}
 
-		if !isAllowed {
-			c.JSON(http.StatusForbidden, gin.H{"error": "You do not have permission to access this resource"})
-			c.Abort()
-			return
-		}
-
-		c.Next()
+		c.JSON(http.StatusForbidden, gin.H{"error": "You do not have permission to access this resource"})
+		c.Abort()
 	}
 }

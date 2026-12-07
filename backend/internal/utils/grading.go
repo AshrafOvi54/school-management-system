@@ -2,12 +2,14 @@ package utils
 
 import (
 	"crypto/sha256"
+	"errors"
 	"fmt"
-	"log"
 	"os"
+
+	"school-management-backend/internal/config"
 )
 
-// CalculateGrade returns the grade and grade point for a score.
+// CalculateGrade নম্বর অনুযায়ী বাংলাদেশি গ্রেডিং সিস্টেমে লেটার গ্রেড ও গ্রেড পয়েন্ট রিটার্ন করে
 func CalculateGrade(marks float64) (string, float64) {
 	switch {
 	case marks >= 80:
@@ -27,13 +29,26 @@ func CalculateGrade(marks float64) (string, float64) {
 	}
 }
 
-// GenerateVerificationHash creates a result signature using the configured secret key.
-func GenerateVerificationHash(studentID, examID uint, gpa float64) string {
-	secretKey := os.Getenv("RESULT_SECRET_KEY")
-	if secretKey == "" {
-		log.Fatal("FATAL SECURITY ERROR: RESULT_SECRET_KEY environment variable is missing in .env")
+// getResultSecretKey প্রথমে AppConfig থেকে, না থাকলে env থেকে সিক্রেট কী নেয়
+func getResultSecretKey() (string, error) {
+	if config.AppConfig.ResultSecretKey != "" {
+		return config.AppConfig.ResultSecretKey, nil
+	}
+	secret := os.Getenv("RESULT_SECRET_KEY")
+	if secret == "" {
+		return "", errors.New("RESULT_SECRET_KEY is not configured")
+	}
+	return secret, nil
+}
+
+// GenerateVerificationHash রেজাল্ট টেম্পারিং ঠেকানোর জন্য সিক্রেট কী সহ ৬৪-ক্যারেক্টারের SHA-256 হ্যাশ তৈরি করে।
+// আগে এখানে সিক্রেট না থাকলে log.Fatal হয়ে সার্ভার বন্ধ হয়ে যেত; এখন নিরাপদে error রিটার্ন করে।
+func GenerateVerificationHash(studentID, examID uint, gpa float64) (string, error) {
+	secretKey, err := getResultSecretKey()
+	if err != nil {
+		return "", err
 	}
 	data := fmt.Sprintf("STUDENT:%d_EXAM:%d_GPA:%.2f_SECRET:%s", studentID, examID, gpa, secretKey)
 	hash := sha256.Sum256([]byte(data))
-	return fmt.Sprintf("%x", hash)
+	return fmt.Sprintf("%x", hash), nil
 }
