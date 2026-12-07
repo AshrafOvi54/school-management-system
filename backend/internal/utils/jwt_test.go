@@ -29,10 +29,6 @@ func TestGenerateToken(t *testing.T) {
 		t.Fatalf("unexpected claims: %+v", claims)
 	}
 
-<<<<<<< HEAD
-	// JWT_SECRET না থাকলে error রিটার্ন করবে
-=======
->>>>>>> origin/main
 	config.AppConfig.JWTSecret = ""
 	t.Setenv("JWT_SECRET", "")
 	if _, err := GenerateToken(1, "admin"); err == nil {

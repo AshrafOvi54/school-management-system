@@ -11,22 +11,14 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-<<<<<<< HEAD
-// CreateClassInput নতুন ক্লাস তৈরির বা আপডেটের ইনপুট
-=======
 // CreateClassInput contains the fields used to create or update a class.
->>>>>>> origin/main
 type CreateClassInput struct {
 	Name    string `json:"name" binding:"required"`
 	Section string `json:"section" binding:"required"`
 	RoomNo  string `json:"room_no"`
 }
 
-<<<<<<< HEAD
-// CreateStudentInput নতুন স্টুডেন্ট ভর্তির ইনপুট
-=======
 // CreateStudentInput contains the details needed to enroll a student.
->>>>>>> origin/main
 type CreateStudentInput struct {
 	Name          string `json:"name" binding:"required"`
 	Email         string `json:"email" binding:"required,email"`
@@ -38,11 +30,7 @@ type CreateStudentInput struct {
 	AvatarURL     string `json:"avatar_url"`
 }
 
-<<<<<<< HEAD
-// UpdateStudentInput স্টুডেন্টের তথ্য আপডেট করার ইনপুট
-=======
 // UpdateStudentInput contains the student details that can be changed.
->>>>>>> origin/main
 type UpdateStudentInput struct {
 	Name          string `json:"name" binding:"required"`
 	Email         string `json:"email" binding:"required,email"`
@@ -53,11 +41,7 @@ type UpdateStudentInput struct {
 	AvatarURL     string `json:"avatar_url"`
 }
 
-<<<<<<< HEAD
-// CreateTeacherInput নতুন শিক্ষক নিয়োগ ও প্রোফাইল তৈরির ইনপুট
-=======
 // CreateTeacherInput contains the details needed to create a teacher profile.
->>>>>>> origin/main
 type CreateTeacherInput struct {
 	Name             string `json:"name" binding:"required"`
 	Email            string `json:"email" binding:"required,email"`
@@ -71,11 +55,7 @@ type CreateTeacherInput struct {
 	AvatarURL        string `json:"avatar_url"`
 }
 
-<<<<<<< HEAD
-// UpdateTeacherInput শিক্ষকের তথ্য ও প্রোফাইল আপডেটের ইনপুট
-=======
 // UpdateTeacherInput contains the teacher details that can be changed.
->>>>>>> origin/main
 type UpdateTeacherInput struct {
 	Name             string `json:"name" binding:"required"`
 	Email            string `json:"email" binding:"required,email"`
@@ -88,11 +68,7 @@ type UpdateTeacherInput struct {
 	AvatarURL        string `json:"avatar_url"`
 }
 
-<<<<<<< HEAD
-// SchoolProfileInput স্কুল প্রোফাইল আপডেট করার ইনপুট
-=======
 // SchoolProfileInput contains the school details administrators can update.
->>>>>>> origin/main
 type SchoolProfileInput struct {
 	Name            string                `json:"name" binding:"required"`
 	Tagline         string                `json:"tagline"`
@@ -107,11 +83,7 @@ type SchoolProfileInput struct {
 	Facilities      []models.FacilityItem `json:"facilities"`
 }
 
-<<<<<<< HEAD
-// CreateClass: অ্যাডমিন নতুন একাডেমিক ক্লাস তৈরি করবে
-=======
 // CreateClass adds a class to the school.
->>>>>>> origin/main
 func CreateClass(c *gin.Context) {
 	var input CreateClassInput
 	if err := c.ShouldBindJSON(&input); err != nil {
@@ -136,11 +108,7 @@ func CreateClass(c *gin.Context) {
 	})
 }
 
-<<<<<<< HEAD
-// GetClasses: সব ক্লাসের তালিকা (প্রতিটি ক্লাসে কতজন স্টুডেন্ট আছে তা সহ) দেখাবে
-=======
 // GetClasses lists the classes with their current student counts.
->>>>>>> origin/main
 func GetClasses(c *gin.Context) {
 	var classes []models.Class
 	if err := config.DB.Order("id asc").Find(&classes).Error; err != nil {
@@ -175,11 +143,7 @@ func GetClasses(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"classes": result})
 }
 
-<<<<<<< HEAD
-// UpdateClass: অ্যাডমিন ক্লাসের নাম, সেকশন বা রুম নম্বর আপডেট করবে
-=======
 // UpdateClass changes a class's name, section, or room.
->>>>>>> origin/main
 func UpdateClass(c *gin.Context) {
 	id := c.Param("id")
 	var class models.Class
@@ -206,11 +170,7 @@ func UpdateClass(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"message": "Class updated successfully!", "class": class})
 }
 
-<<<<<<< HEAD
-// DeleteClass: ক্লাসে কোনো স্টুডেন্ট না থাকলে অ্যাডমিন ক্লাস ডিলিট করতে পারবে
-=======
 // DeleteClass removes a class when no students are enrolled.
->>>>>>> origin/main
 func DeleteClass(c *gin.Context) {
 	id := c.Param("id")
 	var class models.Class
@@ -234,11 +194,7 @@ func DeleteClass(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"message": "Class deleted successfully!"})
 }
 
-<<<<<<< HEAD
-// CreateStudent: অ্যাডমিন নতুন স্টুডেন্ট ভর্তি করাবে (ACID Transaction সহ)
-=======
 // CreateStudent enrolls a student and creates their account in one transaction.
->>>>>>> origin/main
 func CreateStudent(c *gin.Context) {
 	var input CreateStudentInput
 	if err := c.ShouldBindJSON(&input); err != nil {
@@ -322,11 +278,7 @@ func CreateStudent(c *gin.Context) {
 	})
 }
 
-<<<<<<< HEAD
-// GetStudents: স্টাফরা ক্লাস ও সার্চ ফিল্টার সহ স্টুডেন্ট ডিরেক্টরি দেখতে পারবে
-=======
 // GetStudents lists students, with optional class and search filters.
->>>>>>> origin/main
 func GetStudents(c *gin.Context) {
 	var students []models.Student
 	query := config.DB.Preload("User").Preload("Class")
@@ -349,11 +301,7 @@ func GetStudents(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"students": students})
 }
 
-<<<<<<< HEAD
-// UpdateStudent: অ্যাডমিন স্টুডেন্টের নাম, ইমেইল, ক্লাস, রোল, ফোন ও ছবি আপডেট করবে
-=======
 // UpdateStudent changes a student's profile and class details.
->>>>>>> origin/main
 func UpdateStudent(c *gin.Context) {
 	id := c.Param("id")
 	var student models.Student
@@ -418,11 +366,7 @@ func UpdateStudent(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"message": "Student updated successfully!", "student": student})
 }
 
-<<<<<<< HEAD
-// DeleteStudent: অ্যাডমিন স্টুডেন্ট এবং তার ইউজার অ্যাকাউন্ট ডিলিট করবে
-=======
 // DeleteStudent removes a student's profile and user account.
->>>>>>> origin/main
 func DeleteStudent(c *gin.Context) {
 	id := c.Param("id")
 	var student models.Student
@@ -456,11 +400,7 @@ func DeleteStudent(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"message": "Student removed successfully!"})
 }
 
-<<<<<<< HEAD
-// CreateTeacher: অ্যাডমিন নতুন শিক্ষক অ্যাকাউন্ট ও প্রোফাইল একসাথে তৈরি করবে
-=======
 // CreateTeacher creates a teacher account and profile together.
->>>>>>> origin/main
 func CreateTeacher(c *gin.Context) {
 	var input CreateTeacherInput
 	if err := c.ShouldBindJSON(&input); err != nil {
@@ -548,11 +488,7 @@ func CreateTeacher(c *gin.Context) {
 	})
 }
 
-<<<<<<< HEAD
-// GetTeachers: সব শিক্ষকের তালিকা তাদের প্রোফাইল ডিটেইলস সহ দেখাবে
-=======
 // GetTeachers lists teachers with their profile details.
->>>>>>> origin/main
 func GetTeachers(c *gin.Context) {
 	var teachers []models.User
 	query := config.DB.Where("role = ?", models.RoleTeacher)
@@ -599,11 +535,7 @@ func GetTeachers(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"teachers": result})
 }
 
-<<<<<<< HEAD
-// UpdateTeacher: অ্যাডমিন শিক্ষকের নাম, ইমেইল এবং প্রোফাইল তথ্য আপডেট করবে
-=======
 // UpdateTeacher changes a teacher's account and profile details.
->>>>>>> origin/main
 func UpdateTeacher(c *gin.Context) {
 	id := c.Param("id")
 	var teacher models.User
@@ -681,11 +613,7 @@ func UpdateTeacher(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"message": "Teacher updated successfully!"})
 }
 
-<<<<<<< HEAD
-// DeleteTeacher: অ্যাডমিন শিক্ষক অ্যাকাউন্ট ও প্রোফাইল ডিলিট করবে
-=======
 // DeleteTeacher removes a teacher's account and profile.
->>>>>>> origin/main
 func DeleteTeacher(c *gin.Context) {
 	id := c.Param("id")
 	var teacher models.User
@@ -717,11 +645,7 @@ func DeleteTeacher(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"message": "Teacher removed successfully!"})
 }
 
-<<<<<<< HEAD
-// GetSchoolProfile: স্কুলের বর্তমান প্রোফাইল ও সেটিংস রিটার্ন করে
-=======
 // GetSchoolProfile returns the school's public details and settings.
->>>>>>> origin/main
 func GetSchoolProfile(c *gin.Context) {
 	var profile models.SchoolProfile
 	if err := config.DB.First(&profile).Error; err != nil {
@@ -731,11 +655,7 @@ func GetSchoolProfile(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"school": profile})
 }
 
-<<<<<<< HEAD
-// UpdateSchoolProfile: অ্যাডমিন স্কুলের নাম, ইতিহাস, ছবি, হেল্পলাইন ও সুবিধাসমূহ আপডেট করবে
-=======
 // UpdateSchoolProfile saves changes to the school's details and facilities.
->>>>>>> origin/main
 func UpdateSchoolProfile(c *gin.Context) {
 	var input SchoolProfileInput
 	if err := c.ShouldBindJSON(&input); err != nil {

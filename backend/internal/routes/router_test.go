@@ -21,10 +21,6 @@ func TestProtectedRoutesAuthorization(t *testing.T) {
 
 	router := SetupRouter()
 
-<<<<<<< HEAD
-	// ১. /api/health পাবলিক ও 200 OK দেবে
-=======
->>>>>>> origin/main
 	reqHealth := httptest.NewRequest(http.MethodGet, "/api/health", nil)
 	wHealth := httptest.NewRecorder()
 	router.ServeHTTP(wHealth, reqHealth)
@@ -32,10 +28,6 @@ func TestProtectedRoutesAuthorization(t *testing.T) {
 		t.Fatalf("expected 200 on /api/health, got %d", wHealth.Code)
 	}
 
-<<<<<<< HEAD
-	// ২. পুরোনো ওপেন /api/auth/register আর নেই (404)
-=======
->>>>>>> origin/main
 	reqReg := httptest.NewRequest(http.MethodPost, "/api/auth/register", bytes.NewBufferString(`{"role":"admin"}`))
 	wReg := httptest.NewRecorder()
 	router.ServeHTTP(wReg, reqReg)
@@ -43,11 +35,7 @@ func TestProtectedRoutesAuthorization(t *testing.T) {
 		t.Fatalf("expected 404 on removed /api/auth/register, got %d", wReg.Code)
 	}
 
-<<<<<<< HEAD
-	// ৩. Student টোকেন দিয়ে Admin বা Staff এন্ডপয়েন্টে গেলে 403 Forbidden পাবে
-=======
  Forbidden
->>>>>>> origin/main
 	studentTok, _ := utils.GenerateToken(10, "student")
 	staffAndAdminPaths := []struct {
 		method string
@@ -58,12 +46,6 @@ func TestProtectedRoutesAuthorization(t *testing.T) {
 		{http.MethodGet, "/api/admin/admissions"},
 		{http.MethodPut, "/api/admin/school-profile"},
 		{http.MethodGet, "/api/admin/support/tickets"},
-<<<<<<< HEAD
-		{http.MethodGet, "/api/admin/teacher-attendance"},
-		{http.MethodPost, "/api/admin/routines"},
-		{http.MethodGet, "/api/teacher-attendance/my-report"},
-=======
->>>>>>> origin/main
 	}
 
 	for _, tc := range staffAndAdminPaths {
@@ -76,11 +58,7 @@ func TestProtectedRoutesAuthorization(t *testing.T) {
 		}
 	}
 
-<<<<<<< HEAD
-	// ৪. Teacher টোকেন দিয়ে Student-only /homework/:id/submit বা Admin রাউটে গেলে 403 পাবে
-=======
  Forbidden
->>>>>>> origin/main
 	teacherTok, _ := utils.GenerateToken(5, "teacher")
 	teacherBlocked := []struct {
 		method string

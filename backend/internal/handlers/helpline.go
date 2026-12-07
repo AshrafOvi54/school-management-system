@@ -13,11 +13,7 @@ import (
 )
 
 type ReviewAdmissionInput struct {
-<<<<<<< HEAD
-	Action     string `json:"action" binding:"required"` // "approve" বা "reject"
-=======
 	Action     string `json:"action" binding:"required"` // "approve" or "reject"
->>>>>>> origin/main
 	RollNumber string `json:"roll_number"`
 	Password   string `json:"password"`
 	AdminNote  string `json:"admin_note"`
@@ -34,11 +30,7 @@ type UpdateTicketInput struct {
 	AdminReply string `json:"admin_reply"`
 }
 
-<<<<<<< HEAD
-// GetAdmissions: অ্যাডমিন পাবলিক ওয়েবসাইট থেকে আসা ভর্তির আবেদনগুলো দেখবে
-=======
 // GetAdmissions lists online applications for review.
->>>>>>> origin/main
 func GetAdmissions(c *gin.Context) {
 	var requests []models.AdmissionRequest
 	query := config.DB.Preload("DesiredClass").Order("created_at desc")
@@ -54,11 +46,7 @@ func GetAdmissions(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"admissions": requests})
 }
 
-<<<<<<< HEAD
-// ReviewAdmission: অ্যাডমিন ভর্তির আবেদন Approve বা Reject করবে; Approve করলে Transaction-এ স্টুডেন্ট অ্যাকাউন্ট তৈরি হবে
-=======
 // ReviewAdmission approves or rejects an application and creates an account when approved.
->>>>>>> origin/main
 func ReviewAdmission(c *gin.Context) {
 	id := c.Param("id")
 	var req models.AdmissionRequest
@@ -96,10 +84,6 @@ func ReviewAdmission(c *gin.Context) {
 		return
 	}
 
-<<<<<<< HEAD
-	// Approve ফ্লো: Transaction দিয়ে User + Student প্রোফাইল তৈরি
-=======
->>>>>>> origin/main
 	tempPass := strings.TrimSpace(input.Password)
 	if tempPass == "" {
 		tempPass = "studentpass123"
@@ -168,11 +152,7 @@ func ReviewAdmission(c *gin.Context) {
 	})
 }
 
-<<<<<<< HEAD
-// CreateSupportTicket: লগইন করা স্টুডেন্ট বা শিক্ষক হেল্পডেস্কে টিকিট পাঠাতে পারবে
-=======
 // CreateSupportTicket lets a signed-in student or teacher contact the help desk.
->>>>>>> origin/main
 func CreateSupportTicket(c *gin.Context) {
 	userIDVal, _ := c.Get("userID")
 	uid, ok := userIDVal.(uint)
@@ -217,11 +197,7 @@ func CreateSupportTicket(c *gin.Context) {
 	c.JSON(http.StatusCreated, gin.H{"message": "Support ticket submitted!", "ticket": ticket})
 }
 
-<<<<<<< HEAD
-// GetMySupportTickets: লগইন করা ইউজার নিজের পাঠানো টিকিট ও অ্যাডমিনের উত্তর দেখবে
-=======
 // GetMySupportTickets lists support tickets submitted by the signed-in user.
->>>>>>> origin/main
 func GetMySupportTickets(c *gin.Context) {
 	userID, _ := c.Get("userID")
 	var tickets []models.SupportTicket
@@ -233,11 +209,7 @@ func GetMySupportTickets(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"tickets": tickets})
 }
 
-<<<<<<< HEAD
-// GetAllSupportTickets: অ্যাডমিন পাবলিক হেল্পলাইন ও অভ্যন্তরীণ সব সাপোর্ট টিকিট দেখবে
-=======
 // GetAllSupportTickets lists all helpline and support requests for admins.
->>>>>>> origin/main
 func GetAllSupportTickets(c *gin.Context) {
 	var tickets []models.SupportTicket
 	query := config.DB.Preload("User").Order("created_at desc")
@@ -253,15 +225,9 @@ func GetAllSupportTickets(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"tickets": tickets})
 }
 
-<<<<<<< HEAD
-// UpdateSupportTicket: অ্যাডমিন টিকিটের স্ট্যাটাস আপডেট ও উত্তর দেবে
-func UpdateSupportTicket(c *gin.Context) {
-	id := c.Param("id")   //http request থেকে টিকিট আইডি নেওয়া
-=======
 // UpdateSupportTicket changes a ticket's status or reply.
 func UpdateSupportTicket(c *gin.Context) {
 	id := c.Param("id")   // Extract ticket ID from route parameter
->>>>>>> origin/main
 	var ticket models.SupportTicket
 	if err := config.DB.First(&ticket, id).Error; err != nil {
 		c.JSON(http.StatusNotFound, gin.H{"error": "Support ticket not found"})

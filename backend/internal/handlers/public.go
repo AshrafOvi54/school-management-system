@@ -10,11 +10,7 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-<<<<<<< HEAD
-// PublicAdmissionInput পাবলিক ভর্তির আবেদনের ইনপুট স্ট্রাকচার
-=======
 // PublicAdmissionInput contains the details submitted in an admission application.
->>>>>>> origin/main
 type PublicAdmissionInput struct {
 	StudentName    string `json:"student_name" binding:"required"`
 	Email          string `json:"email" binding:"required,email"`
@@ -24,11 +20,7 @@ type PublicAdmissionInput struct {
 	PreviousSchool string `json:"previous_school"`
 }
 
-<<<<<<< HEAD
-// PublicHelplineInput পাবলিক হেল্পলাইন/জিজ্ঞাসা ফর্মের ইনপুট স্ট্রাকচার
-=======
 // PublicHelplineInput contains the details submitted with a helpline inquiry.
->>>>>>> origin/main
 type PublicHelplineInput struct {
 	SenderName  string `json:"sender_name" binding:"required"`
 	SenderEmail string `json:"sender_email" binding:"required,email"`
@@ -38,11 +30,7 @@ type PublicHelplineInput struct {
 	Message     string `json:"message" binding:"required"`
 }
 
-<<<<<<< HEAD
-// GetSchoolOverview: পাবলিক হোমপেজের জন্য স্কুলের তথ্য, লাইভ স্ট্যাটস, ক্লাস ১–১০, শিক্ষক প্রোফাইল ও পাবলিক নোটিশ দেয়
-=======
 // GetSchoolOverview returns the school details shown on the public homepage.
->>>>>>> origin/main
 func GetSchoolOverview(c *gin.Context) {
 	var school models.SchoolProfile
 	config.DB.First(&school)
@@ -57,10 +45,6 @@ func GetSchoolOverview(c *gin.Context) {
 	config.DB.Model(&models.Class{}).Count(&totalClasses)
 	config.DB.Model(&models.Subject{}).Count(&totalSubjects)
 
-<<<<<<< HEAD
-	// প্রতিটি ক্লাস এবং ওই ক্লাসে বর্তমানে কতজন স্টুডেন্ট আছে তা গণনা (০ জন হলেও ক্লাস দেখাবে)
-=======
->>>>>>> origin/main
 	var classes []models.Class
 	config.DB.Order("id asc").Find(&classes)
 
@@ -90,10 +74,6 @@ func GetSchoolOverview(c *gin.Context) {
 		})
 	}
 
-<<<<<<< HEAD
-	// শিক্ষকদের পাবলিক প্রোফাইল তালিকা (নিরাপত্তার জন্য ব্যক্তিগত ইমেইল/পাসওয়ার্ড বাদ দিয়ে)
-=======
->>>>>>> origin/main
 	var teacherUsers []models.User
 	config.DB.Where("role = ?", models.RoleTeacher).Order("id asc").Find(&teacherUsers)
 
@@ -123,10 +103,6 @@ func GetSchoolOverview(c *gin.Context) {
 		})
 	}
 
-<<<<<<< HEAD
-	// শুধুমাত্র সবার জন্য উন্মুক্ত ('all') সর্বশেষ নোটিশগুলো
-=======
->>>>>>> origin/main
 	var notices []models.Notice
 	config.DB.Where("target_role = ?", "all").Order("created_at desc").Limit(6).Find(&notices)
 
@@ -144,11 +120,7 @@ func GetSchoolOverview(c *gin.Context) {
 	})
 }
 
-<<<<<<< HEAD
-// SubmitPublicAdmission: লগইন ছাড়াই অভিভাবক/স্টুডেন্ট ভর্তির জন্য আবেদন করতে পারবে (Admin অ্যাপ্রুভাল লাগবে)
-=======
 // SubmitPublicAdmission saves an application for admin review.
->>>>>>> origin/main
 func SubmitPublicAdmission(c *gin.Context) {
 	var input PublicAdmissionInput
 	if err := c.ShouldBindJSON(&input); err != nil {
@@ -164,20 +136,12 @@ func SubmitPublicAdmission(c *gin.Context) {
 		return
 	}
 
-<<<<<<< HEAD
-	// ইমেইল আগেই ইউজার হিসেবে নিবন্ধিত কি না চেক করা
-=======
->>>>>>> origin/main
 	var existingUser models.User
 	if err := config.DB.Where("LOWER(email) = ?", email).First(&existingUser).Error; err == nil {
 		c.JSON(http.StatusConflict, gin.H{"error": "An account with this email already exists"})
 		return
 	}
 
-<<<<<<< HEAD
-	// একই ইমেইলে পেন্ডিং আবেদন আছে কি না চেক করা
-=======
->>>>>>> origin/main
 	var existingReq models.AdmissionRequest
 	if err := config.DB.Where("LOWER(email) = ? AND status = ?", email, "pending").First(&existingReq).Error; err == nil {
 		c.JSON(http.StatusConflict, gin.H{"error": "An admission request with this email is already pending review"})
@@ -205,11 +169,7 @@ func SubmitPublicAdmission(c *gin.Context) {
 	})
 }
 
-<<<<<<< HEAD
-// SubmitPublicHelpline: যেকোনো ভিজিটর/অভিভাবক স্কুলের হেল্পলাইনে প্রশ্ন বা সহায়তা রিকোয়েস্ট পাঠাতে পারবে
-=======
 // SubmitPublicHelpline saves a question from a visitor or guardian.
->>>>>>> origin/main
 func SubmitPublicHelpline(c *gin.Context) {
 	var input PublicHelplineInput
 	if err := c.ShouldBindJSON(&input); err != nil {

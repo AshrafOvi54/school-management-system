@@ -11,11 +11,7 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-<<<<<<< HEAD
-// UploadImage: লগইন করা ইউজাররা প্রোফাইল বা স্কুল ব্যানারের ছবি আপলোড করতে পারবে
-=======
 // UploadImage stores an image for a user profile or school banner.
->>>>>>> origin/main
 func UploadImage(c *gin.Context) {
 	fileHeader, err := c.FormFile("image")
 	if err != nil {
@@ -30,10 +26,6 @@ func UploadImage(c *gin.Context) {
 	}
 	defer file.Close()
 
-<<<<<<< HEAD
-	// ফাইলের প্রথম ৫১২ বাইট পড়ে আসল ফাইল টাইপ (Magic Bytes) শনাক্ত করা
-=======
->>>>>>> origin/main
 	sniffBuf := make([]byte, 512)
 	n, err := file.Read(sniffBuf)
 	if err != nil && err != io.EOF {
